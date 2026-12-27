@@ -124,7 +124,7 @@ function layout({ title, description, canonical, image, jsonLd, body }) {
     <header class="site-header">
       <div class="wrap header-row">
         <a href="/" class="logo-link" aria-label="B-Legal">
-          <img src="/images/logo-on-dark.png" alt="B-Legal" width="160" height="51" />
+          <img src="/images/logo.webp" alt="B-Legal" width="160" height="51" />
         </a>
         <nav class="nav" aria-label="Utama">
           <a href="/#services">Layanan</a>

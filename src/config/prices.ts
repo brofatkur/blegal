@@ -9,15 +9,16 @@
  * 2. Biarkan `originalAmount` kosong jika tidak ada harga coret.
  * 3. Simpan file, lalu deploy ulang.
  *
- * Harga di bawah mengikuti situs live blegal.co.id per 27 Desember 2026.
- * Pemilik akan mengirim harga terbaru; ganti nilainya di sini.
+ * Harga di bawah mengikuti permintaan pemilik per 27 Desember 2026.
+ * Pendirian CV: Rp6.500.000 (coret Rp8.500.000).
+ * Pendirian PT: Rp8.500.000 (coret Rp10.000.000).
  */
 
 export type PriceItem = {
   id: string;
   name: string;
   nameEn: string;
-  /** Harga jual saat ini, dalam rupiah utuh. Contoh: 7700000 = Rp7.700.000 */
+  /** Harga jual saat ini, dalam rupiah utuh. Contoh: 8500000 = Rp8.500.000 */
   amount: number;
   /** Harga sebelum diskon. Kosongkan jika tidak ada harga coret. */
   originalAmount?: number;
@@ -59,7 +60,8 @@ export const prices = {
       id: "cv",
       name: "Pendirian CV",
       nameEn: "CV Establishment",
-      amount: 5_900_000,
+      amount: 6_500_000,
+      originalAmount: 8_500_000,
       description: "Cocok untuk UMKM & Kontraktor",
       descriptionEn: "Ideal for SMEs & Contractors",
       features: [
@@ -80,15 +82,16 @@ export const prices = {
       ],
       showOnHomepage: true,
       whatsappMessage:
-        "Halo B-Legal, saya ingin konsultasi paket Pendirian CV (Rp5.900.000).",
+        "Halo B-Legal, saya ingin konsultasi paket Pendirian CV (Rp6.500.000).",
       whatsappMessageEn:
-        "Hello B-Legal, I would like to consult about the CV Establishment package (Rp5,900,000).",
+        "Hello B-Legal, I would like to consult about the CV Establishment package (Rp6,500,000).",
     },
     {
       id: "pt",
       name: "Pendirian PT",
       nameEn: "PT Establishment",
-      amount: 7_700_000,
+      amount: 8_500_000,
+      originalAmount: 10_000_000,
       badge: "Paling Laris",
       badgeEn: "Most Popular",
       description: "Bebas Modal Berapa Saja",
@@ -114,9 +117,9 @@ export const prices = {
       featured: true,
       showOnHomepage: true,
       whatsappMessage:
-        "Halo B-Legal, saya ingin konsultasi paket Pendirian PT (Rp7.700.000) termasuk bonus diskon 50% Virtual Office.",
+        "Halo B-Legal, saya ingin konsultasi paket Pendirian PT (Rp8.500.000) termasuk bonus diskon 50% Virtual Office.",
       whatsappMessageEn:
-        "Hello B-Legal, I would like to consult about the PT Establishment package (Rp7,700,000) including the 50% Virtual Office discount.",
+        "Hello B-Legal, I would like to consult about the PT Establishment package (Rp8,500,000) including the 50% Virtual Office discount.",
     },
     {
       id: "pma",
