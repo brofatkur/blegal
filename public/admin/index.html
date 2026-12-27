@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Artikel | B-Legal</title>
+    <style>
+      #cms-loading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        color: #3e2723;
+        background: #fbf6ea;
+        font: 16px/1.5 system-ui, sans-serif;
+      }
+      #cms-loading .slow {
+        visibility: hidden;
+        animation: show 0s 10s forwards;
+      }
+      @keyframes show {
+        to { visibility: visible; }
+      }
+      body:has(.app-shell) #cms-loading,
+      body:has([class*="app"]) #cms-loading {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cms-loading">
+      <p>Memuat editor artikel B-Legal…</p>
+      <p class="slow">Jika halaman tidak muncul, muat ulang atau periksa koneksi.</p>
+    </div>
+    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  </body>
+</html>

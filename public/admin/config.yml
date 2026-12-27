@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Konfigurasi Sveltia CMS, kompatibel dengan Decap CMS.
+# Login GitHub memakai OAuth di /api/auth. Lihat README bagian "Cara menulis artikel".
+
+backend:
+  name: github
+  repo: brofatkur/blegal
+  branch: main
+  base_url: https://www.blegal.co.id
+  auth_endpoint: api/auth
+
+# Mode lokal untuk uji coba di komputer sendiri, tanpa GitHub.
+local_backend: true
+
+media_folder: public/uploads
+public_folder: /uploads
+
+publish_mode: simple
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: artikel
+    label: Artikel
+    label_singular: Artikel
+    folder: content/artikel
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} — {{category}}"
+    sortable_fields: [date, title, category]
+    fields:
+      - { label: Judul, name: title, widget: string }
+      - { label: Slug URL, name: slug, widget: string, hint: "Huruf kecil, tanpa spasi. Contoh: pendirian-pt-bali. Akan menjadi /artikel/slug-ini" }
+      - { label: Meta deskripsi, name: description, widget: text, hint: "1–2 kalimat untuk Google dan pratinjau tautan." }
+      - { label: Gambar sampul, name: cover, widget: image, required: false }
+      - { label: Tanggal, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+      - { label: Penulis, name: author, widget: string, default: "Tim B-Legal" }
+      - label: Kategori
+        name: category
+        widget: select
+        options: ["Pendirian PT", "Pendirian CV", "Pendirian PT PMA", "Perizinan", "Legalitas Usaha"]
+      - { label: Tag, name: tags, widget: list, required: false }
+      - { label: Artikel contoh, name: sample, widget: boolean, default: false, required: false, hint: "Centang hanya untuk artikel contoh. Tampilkan label contoh di situs." }
+      - { label: Draf, name: draft, widget: boolean, default: false, required: false, hint: "Jika dicentang, artikel tidak ditampilkan di situs." }
+      - { label: Isi artikel, name: body, widget: markdown }

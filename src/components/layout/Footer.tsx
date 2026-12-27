@@ -11,7 +11,7 @@ export function Footer({ lang = "id" }: { lang?: "id" | "en" }) {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
             <img
-              src="/images/logo.webp"
+              src="/images/logo-on-dark.png"
               alt="B-Legal"
               width={180}
               height={57}
@@ -80,6 +80,9 @@ export function Footer({ lang = "id" }: { lang?: "id" | "en" }) {
               <Link to="/pma" className="text-brand-gold hover:underline">
                 PT PMA
               </Link>
+              <a href="/artikel/" className="text-brand-gold hover:underline">
+                {isEn ? "Articles" : "Artikel"}
+              </a>
             </div>
           </div>
 

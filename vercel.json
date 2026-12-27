@@ -1,7 +1,11 @@
 {
+  "redirects": [
+    { "source": "/artikel", "destination": "/artikel/", "permanent": true },
+    { "source": "/admin", "destination": "/admin/", "permanent": true }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|artikel(?:/|$)|admin(?:/|$)|uploads/).*)",
       "destination": "/index.html"
     }
   ]

@@ -19,11 +19,13 @@ export function Header() {
         { name: "Check KBLI", href: "/cek-kbli" },
         { name: "Check Company Name", href: "/cek-nama-pt" },
         { name: "PMA (Foreign Co.)", href: "/pma" },
+        { name: "Articles", href: "/artikel/", external: true },
       ]
     : [
         { name: "Layanan", href: "/#services" },
         { name: "Harga", href: "/#pricing" },
         { name: "FAQ", href: "/#faq" },
+        { name: "Artikel", href: "/artikel/", external: true },
         { name: "Cek RDTR", href: "/cek-kbli-terbaru" },
         { name: "Cek KBLI", href: "/cek-kbli" },
         { name: "Cek Nama PT", href: "/cek-nama-pt" },
@@ -46,7 +48,7 @@ export function Header() {
       <div className="container-page flex h-16 items-center justify-between gap-3 md:h-[4.5rem]">
         <Link to={isEn ? "/en" : "/"} className="flex min-h-11 items-center" aria-label={site.name}>
           <img
-            src="/images/logo.webp"
+            src="/images/logo-on-dark.png"
             alt="B-Legal"
             width={160}
             height={51}
@@ -55,15 +57,25 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-4 xl:flex" aria-label={isEn ? "Main" : "Utama"}>
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className="text-sm font-medium text-brand-cream/80 transition-colors hover:text-brand-gold"
-            >
-              {item.name}
-            </Link>
-          ))}
+          {navItems.map((item) =>
+            "external" in item && item.external ? (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-sm font-medium text-brand-cream/80 transition-colors hover:text-brand-gold"
+              >
+                {item.name}
+              </a>
+            ) : (
+              <Link
+                key={item.name}
+                to={item.href}
+                className="text-sm font-medium text-brand-cream/80 transition-colors hover:text-brand-gold"
+              >
+                {item.name}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -97,16 +109,27 @@ export function Header() {
       {isOpen && (
         <div id="mobile-nav" className="border-t border-white/10 bg-brand-brown-deep px-4 py-4 xl:hidden">
           <nav className="flex flex-col gap-1" aria-label={isEn ? "Mobile" : "Menu seluler"}>
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-brand-cream hover:bg-white/5"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </Link>
-            ))}
+            {navItems.map((item) =>
+              "external" in item && item.external ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-brand-cream hover:bg-white/5"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-brand-cream hover:bg-white/5"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              ),
+            )}
             <div className="pt-3 sm:hidden">
               <WhatsAppButton
                 fullWidth
