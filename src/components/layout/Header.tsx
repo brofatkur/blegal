@@ -19,7 +19,7 @@ export function Header() {
         { name: "Check RDTR", href: "/cek-kbli-terbaru" },
         { name: "Check KBLI", href: "/cek-kbli" },
         { name: "Check Company Name", href: "/cek-nama-pt" },
-        { name: "PMA (Foreign Co.)", href: "/pma" },
+        { name: "PMA", href: "/pma" },
         ...(SHOW_ARTICLES ? [{ name: "Articles", href: "/artikel/", external: true }] : []),
       ]
     : [
@@ -30,7 +30,7 @@ export function Header() {
         { name: "Cek RDTR", href: "/cek-kbli-terbaru" },
         { name: "Cek KBLI", href: "/cek-kbli" },
         { name: "Cek Nama PT", href: "/cek-nama-pt" },
-        { name: "PMA (Asing)", href: "/pma" },
+        { name: "PMA", href: "/pma" },
       ];
 
   const toggleLanguage = () => {
