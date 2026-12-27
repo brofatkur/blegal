@@ -1,66 +1,101 @@
-import { MapPin, Phone, Globe } from "lucide-react";
+import { Globe, MapPin, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
+import { site, whatsappUrl } from "@/config/site";
 
-export function Footer() {
+export function Footer({ lang = "id" }: { lang?: "id" | "en" }) {
+  const isEn = lang === "en";
+
   return (
-    <footer className="bg-brand-brown text-white py-12 pb-24 md:pb-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Company Info */}
+    <footer className="bg-brand-brown-deep pb-40 pt-12 text-brand-cream md:pb-16">
+      <div className="container-page">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <img 
-                src="https://i.ibb.co.com/pvbhdqQ1/Screenshot-2026-03-02-at-16-18-47-removebg-preview.png" 
-                alt="B-Legal Logo" 
-                className="h-12 w-auto object-contain brightness-0 invert" 
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            <p className="text-gray-300 text-sm mb-4">
-              PT BOFFICE GLOBAL VENTURA
-            </p>
-            <p className="text-gray-300 text-sm leading-relaxed">
-              Partner legal terpercaya untuk pendirian badan usaha dan perizinan bisnis Anda. Profesional, cepat, dan aman.
+            <img
+              src="/images/logo.webp"
+              alt="B-Legal"
+              width={180}
+              height={57}
+              className="mb-4 h-12 w-auto object-contain"
+              loading="lazy"
+            />
+            <p className="mb-3 text-sm text-brand-cream/80">{site.legalName}</p>
+            <p className="text-sm leading-relaxed text-brand-cream/75">
+              {isEn
+                ? "Trusted legal partner for business entity establishment and licensing. Professional, fast, and secure."
+                : "Partner legal terpercaya untuk pendirian badan usaha dan perizinan bisnis Anda. Profesional, cepat, dan aman."}
             </p>
           </div>
 
-          {/* Contact */}
           <div>
-            <h3 className="text-lg font-serif font-semibold text-brand-gold mb-4">Hubungi Kami</h3>
-            <ul className="space-y-3 text-sm text-gray-300">
+            <h2 className="mb-4 font-serif text-lg font-semibold text-brand-gold">
+              {isEn ? "Contact Us" : "Hubungi Kami"}
+            </h2>
+            <ul className="space-y-3 text-sm text-brand-cream/80">
               <li className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-brand-gold shrink-0" />
-                <span>Jalan Dewi Sartika Nomor 2, Kuta, Badung, Bali, Indonesia, 80361</span>
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold" />
+                <span>{site.address.full}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-brand-gold shrink-0" />
-                <a href="https://wa.me/62816570755" className="hover:text-white transition-colors">0816-570-755</a>
+                <Phone className="h-5 w-5 shrink-0 text-brand-gold" />
+                <a href={whatsappUrl()} className="min-h-11 inline-flex items-center hover:text-white">
+                  {site.phoneDisplay}
+                </a>
               </li>
               <li className="flex items-center gap-3">
-                <Globe className="h-5 w-5 text-brand-gold shrink-0" />
-                <a href="https://blegal.co.id" className="hover:text-white transition-colors">blegal.co.id</a>
+                <Globe className="h-5 w-5 shrink-0 text-brand-gold" />
+                <a href={site.url} className="min-h-11 inline-flex items-center hover:text-white">
+                  {site.domain}
+                </a>
               </li>
             </ul>
+            <div className="mt-5 space-y-2 text-sm">
+              <p className="font-medium text-brand-gold">{isEn ? "Related services" : "Layanan terkait"}</p>
+              <a
+                href={site.related.finance}
+                className="block min-h-11 py-2 text-brand-cream/80 hover:text-white"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {isEn ? "Financial reports & tax — finance.blegal.co.id" : "Laporan keuangan & pajak — finance.blegal.co.id"}
+              </a>
+              <a
+                href={site.related.boffice}
+                className="block min-h-11 py-2 text-brand-cream/80 hover:text-white"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {isEn ? "Virtual office — boffice.co.id" : "Virtual office — boffice.co.id"}
+              </a>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3 text-sm">
+              <Link to="/cek-nama-pt" className="text-brand-gold hover:underline">
+                {isEn ? "Check company name" : "Cek Nama PT"}
+              </Link>
+              <Link to="/cek-kbli" className="text-brand-gold hover:underline">
+                Cek KBLI
+              </Link>
+              <Link to="/cek-kbli-terbaru" className="text-brand-gold hover:underline">
+                Cek RDTR
+              </Link>
+              <Link to="/pma" className="text-brand-gold hover:underline">
+                PT PMA
+              </Link>
+            </div>
           </div>
 
-          {/* Google Maps */}
-          <div className="h-full min-h-[200px] rounded-lg overflow-hidden border border-white/10 shadow-lg">
-            <iframe 
-              width="100%" 
-              height="100%" 
-              className="w-full h-full min-h-[200px]"
-              frameBorder="0" 
-              scrolling="no" 
-              marginHeight={0} 
-              marginWidth={0} 
-              src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Jalan%20Dewi%20Sartika%20Nomor%202,%20Kuta,%20Badung,%20Bali,%20Indonesia,%2080361+(B-Legal)&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-              title="Lokasi Kantor B-Legal"
-            >
-            </iframe>
+          <div className="min-h-[220px] overflow-hidden rounded-2xl border border-white/10 shadow-lg">
+            <iframe
+              title={isEn ? "B-Legal office location" : "Lokasi Kantor B-Legal"}
+              src={site.mapsEmbed}
+              className="h-full min-h-[220px] w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-8 pt-8 text-center text-xs text-gray-400">
-          &copy; {new Date().getFullYear()} PT BOFFICE GLOBAL VENTURA. All rights reserved.
+        <div className="mt-8 border-t border-white/10 pt-8 text-center text-xs text-brand-cream/60">
+          &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.
         </div>
       </div>
     </footer>
