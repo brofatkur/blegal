@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /artikel
+
+Sitemap: https://www.blegal.co.id/sitemap.xml

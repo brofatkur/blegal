@@ -1,47 +1,47 @@
-import { Home, Briefcase, DollarSign, MessageCircle } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Briefcase, DollarSign, Home, MessageCircle } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { whatsappUrl } from "@/config/site";
 
 export function BottomNav() {
+  const location = useLocation();
+  const isEn = location.pathname === "/en";
+  const home = isEn ? "/en" : "/";
+
   const navItems = [
-    { name: "Home", href: "/#home", icon: Home },
-    { name: "Services", href: "/#services", icon: Briefcase },
-    { name: "Price", href: "/#pricing", icon: DollarSign },
-    { name: "Chat", href: "https://wa.me/62816570755", icon: MessageCircle, external: true },
+    { name: isEn ? "Home" : "Beranda", href: `${home}#home`, icon: Home },
+    { name: isEn ? "Services" : "Layanan", href: `${home}#services`, icon: Briefcase },
+    { name: isEn ? "Price" : "Harga", href: `${home}#pricing`, icon: DollarSign },
   ];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 md:hidden pb-2">
-      <div className="flex justify-around items-center h-16">
+    <nav
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-brand-gold/20 bg-[#fffaf0]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      aria-label={isEn ? "Quick navigation" : "Navigasi cepat"}
+    >
+      <div className="flex h-16 items-center justify-around">
         {navItems.map((item) => {
           const Icon = item.icon;
-          
-          if (item.external) {
-            return (
-              <a
-                key={item.name}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center w-full h-full text-gray-500 hover:text-brand-brown active:text-brand-brown transition-colors"
-              >
-                <Icon className="h-5 w-5 mb-1" />
-                <span className="text-[10px] font-medium">{item.name}</span>
-              </a>
-            );
-          }
-
           return (
             <Link
               key={item.name}
               to={item.href}
-              className="flex flex-col items-center justify-center w-full h-full text-gray-500 hover:text-brand-brown active:text-brand-brown transition-colors"
+              className="flex h-full w-full flex-col items-center justify-center text-brand-muted"
             >
-              <Icon className="h-5 w-5 mb-1" />
-              <span className="text-[10px] font-medium">{item.name}</span>
+              <Icon className="mb-1 h-5 w-5" />
+              <span className="text-[11px] font-medium">{item.name}</span>
             </Link>
           );
         })}
+        <a
+          href={whatsappUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-full w-full flex-col items-center justify-center text-brand-muted"
+        >
+          <MessageCircle className="mb-1 h-5 w-5" />
+          <span className="text-[11px] font-medium">Chat</span>
+        </a>
       </div>
-    </div>
+    </nav>
   );
 }

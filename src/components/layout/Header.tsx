@@ -1,118 +1,142 @@
-import { Menu, X, Globe } from "lucide-react";
+import { Globe, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Button } from "../ui/Button";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { SHOW_ARTICLES } from "@/config/features";
+import { site } from "@/config/site";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  
-  const isEn = location.pathname === '/en';
+  const isEn = location.pathname === "/en" || location.pathname.startsWith("/en/");
 
-  const enNavItems = [
-    { name: "Services", href: "/en#services" },
-    { name: "Pricing", href: "/en#pricing" },
-    { name: "FAQ", href: "/en#faq" },
-    { name: "Check RDTR", href: "/cek-kbli-terbaru" },
-    { name: "Check KBLI", href: "/cek-kbli" },
-    { name: "Check Company Name", href: "/cek-nama-pt" },
-    { name: "PMA (Foreign Co.)", href: "/pma" },
-  ];
-
-  const idNavItems = [
-    { name: "Layanan", href: "/#services" },
-    { name: "Harga", href: "/#pricing" },
-    { name: "FAQ", href: "/#faq" },
-    { name: "Cek RDTR", href: "/cek-kbli-terbaru" },
-    { name: "Cek KBLI", href: "/cek-kbli" },
-    { name: "Cek Nama PT", href: "/cek-nama-pt" },
-    { name: "PMA (Asing)", href: "/pma" },
-  ];
-
-  const navItems = isEn ? enNavItems : idNavItems;
+  const navItems = isEn
+    ? [
+        { name: "Services", href: "/en#services" },
+        { name: "Pricing", href: "/en#pricing" },
+        { name: "FAQ", href: "/en#faq" },
+        { name: "Check RDTR", href: "/cek-kbli-terbaru" },
+        { name: "Check KBLI", href: "/cek-kbli" },
+        { name: "Check Company Name", href: "/cek-nama-pt" },
+        { name: "PMA (Foreign Co.)", href: "/pma" },
+        ...(SHOW_ARTICLES ? [{ name: "Articles", href: "/artikel/", external: true }] : []),
+      ]
+    : [
+        { name: "Layanan", href: "/#services" },
+        { name: "Harga", href: "/#pricing" },
+        { name: "FAQ", href: "/#faq" },
+        ...(SHOW_ARTICLES ? [{ name: "Artikel", href: "/artikel/", external: true }] : []),
+        { name: "Cek RDTR", href: "/cek-kbli-terbaru" },
+        { name: "Cek KBLI", href: "/cek-kbli" },
+        { name: "Cek Nama PT", href: "/cek-nama-pt" },
+        { name: "PMA (Asing)", href: "/pma" },
+      ];
 
   const toggleLanguage = () => {
-    if (isEn) {
-      navigate("/");
-    } else {
-      navigate("/en");
-    }
+    navigate(isEn ? "/" : "/en");
+    setIsOpen(false);
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white shadow-sm">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link to={isEn ? "/en" : "/"} className="flex items-center gap-2">
-          <img 
-            src="https://i.ibb.co.com/pvbhdqQ1/Screenshot-2026-03-02-at-16-18-47-removebg-preview.png" 
-            alt="B-Legal Logo" 
-            className="h-10 w-auto object-contain" 
-            referrerPolicy="no-referrer"
+    <header className="sticky top-0 z-50 border-b border-brand-gold/20 bg-brand-brown-deep/95 text-white shadow-[0_10px_24px_rgba(20,10,8,0.18)] backdrop-blur">
+      <a
+        href="#konten"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-brand-gold focus:px-3 focus:py-2 focus:text-brand-brown"
+      >
+        {isEn ? "Skip to content" : "Lewati ke konten"}
+      </a>
+      <div className="container-page flex h-16 items-center justify-between gap-3 md:h-[4.5rem]">
+        <Link to={isEn ? "/en" : "/"} className="flex min-h-11 items-center" aria-label={site.name}>
+          <img
+            src="/images/logo-on-dark.png"
+            alt="B-Legal"
+            width={160}
+            height={51}
+            className="h-10 w-auto object-contain md:h-11"
           />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-6">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className="text-sm font-medium text-gray-600 hover:text-brand-brown transition-colors"
-            >
-              {item.name}
-            </Link>
-          ))}
-          
-          <div className="flex items-center gap-4 border-l border-gray-200 pl-4 ml-2">
-            <button 
-              onClick={toggleLanguage}
-              className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-brand-brown transition-colors"
-            >
-              <Globe className="h-4 w-4" />
-              <span>{isEn ? "EN" : "ID"}</span>
-            </button>
-            <Button variant="default" size="sm" onClick={() => window.open("https://wa.me/62816570755", "_blank")}>
-              Consult Now
-            </Button>
-          </div>
+        <nav className="hidden items-center gap-4 xl:flex" aria-label={isEn ? "Main" : "Utama"}>
+          {navItems.map((item) =>
+            "external" in item && item.external ? (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-sm font-medium text-brand-cream/80 transition-colors hover:text-brand-gold"
+              >
+                {item.name}
+              </a>
+            ) : (
+              <Link
+                key={item.name}
+                to={item.href}
+                className="text-sm font-medium text-brand-cream/80 transition-colors hover:text-brand-gold"
+              >
+                {item.name}
+              </Link>
+            ),
+          )}
         </nav>
 
-        {/* Mobile Menu Toggle */}
-        <div className="flex items-center gap-4 md:hidden">
-          <button 
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
             onClick={toggleLanguage}
-            className="flex items-center gap-1 text-sm font-medium text-gray-600"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-medium text-brand-cream/85 hover:text-brand-gold"
+            aria-label={isEn ? "Switch to Indonesian" : "Ganti ke bahasa Inggris"}
           >
             <Globe className="h-4 w-4" />
             <span>{isEn ? "EN" : "ID"}</span>
           </button>
+          <div className="hidden sm:block">
+            <WhatsAppButton
+              message={isEn ? site.defaultWhatsappMessageEn : site.defaultWhatsappMessage}
+            />
+          </div>
           <button
-            className="p-2 text-gray-600"
-            onClick={() => setIsOpen(!isOpen)}
+            type="button"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-brand-cream xl:hidden"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav"
+            aria-label={isOpen ? (isEn ? "Close menu" : "Tutup menu") : isEn ? "Open menu" : "Buka menu"}
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav Dropdown */}
       {isOpen && (
-        <div className="md:hidden border-t bg-white p-4">
-          <nav className="flex flex-col gap-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className="text-sm font-medium text-gray-600 hover:text-brand-brown"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </Link>
-            ))}
-            <Button className="w-full mt-2" onClick={() => window.open("https://wa.me/62816570755", "_blank")}>
-              Consult Now
-            </Button>
+        <div id="mobile-nav" className="border-t border-white/10 bg-brand-brown-deep px-4 py-4 xl:hidden">
+          <nav className="flex flex-col gap-1" aria-label={isEn ? "Mobile" : "Menu seluler"}>
+            {navItems.map((item) =>
+              "external" in item && item.external ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-brand-cream hover:bg-white/5"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-brand-cream hover:bg-white/5"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              ),
+            )}
+            <div className="pt-3 sm:hidden">
+              <WhatsAppButton
+                fullWidth
+                message={isEn ? site.defaultWhatsappMessageEn : site.defaultWhatsappMessage}
+              />
+            </div>
           </nav>
         </div>
       )}

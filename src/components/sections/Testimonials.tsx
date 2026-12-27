@@ -1,108 +1,92 @@
 import { Star, User } from "lucide-react";
 
-export function Testimonials({ lang = 'id' }: { lang?: 'id' | 'en' }) {
-  const t = {
-    title: lang === 'en' ? 'What They Say' : 'Apa Kata Mereka?',
-    subtitle: lang === 'en' ? 'Based on Google Reviews' : 'Berdasarkan ulasan pelanggan di Google Reviews',
-  };
-
-  const reviews = lang === 'en' ? [
-    {
-      name: "Budi Santoso",
-      role: "Tech Startup Founder",
-      content: "Very professional service. My PT was completed within the estimated time. Highly recommended!",
-      rating: 5,
-    },
-    {
-      name: "Siti Aminah",
-      role: "Online Boutique Owner",
-      content: "Initially confused whether to establish a CV or PT, but after consulting I understood perfectly. Thank you B-Legal!",
-      rating: 5,
-    },
-    {
-      name: "Andi Wijaya",
-      role: "Contractor",
-      content: "Transparent pricing, no hidden costs. The documents are complete and well organized.",
-      rating: 5,
-    },
-  ] : [
-    {
-      name: "Budi Santoso",
-      role: "Founder Startup Teknologi",
-      content: "Pelayanan sangat baik dan profesional. PT saya selesai sesuai estimasi waktu. Sangat recommended!",
-      rating: 5,
-    },
-    {
-      name: "Siti Aminah",
-      role: "Pemilik Butik Online",
-      content: "Awalnya bingung mau bikin CV atau PT, tapi setelah konsultasi jadi paham. Terima kasih B-Legal!",
-      rating: 5,
-    },
-    {
-      name: "Andi Wijaya",
-      role: "Kontraktor",
-      content: "Harga transparan, tidak ada biaya tambahan di tengah jalan. Dokumen lengkap dan rapi.",
-      rating: 5,
-    },
-  ];
+export function Testimonials({ lang = "id" }: { lang?: "id" | "en" }) {
+  const reviews =
+    lang === "en"
+      ? [
+          {
+            name: "Budi Santoso",
+            role: "Tech Startup Founder",
+            content: "Very professional service. My PT was completed within the estimated time. Highly recommended!",
+          },
+          {
+            name: "Siti Aminah",
+            role: "Online Boutique Owner",
+            content:
+              "Initially confused whether to establish a CV or PT, but after consulting I understood perfectly. Thank you B-Legal!",
+          },
+          {
+            name: "Andi Wijaya",
+            role: "Contractor",
+            content: "Transparent pricing, no hidden costs. The documents are complete and well organized.",
+          },
+        ]
+      : [
+          {
+            name: "Budi Santoso",
+            role: "Founder Startup Teknologi",
+            content: "Pelayanan sangat baik dan profesional. PT saya selesai sesuai estimasi waktu. Sangat recommended!",
+          },
+          {
+            name: "Siti Aminah",
+            role: "Pemilik Butik Online",
+            content: "Awalnya bingung mau bikin CV atau PT, tapi setelah konsultasi jadi paham. Terima kasih B-Legal!",
+          },
+          {
+            name: "Andi Wijaya",
+            role: "Kontraktor",
+            content: "Harga transparan, tidak ada biaya tambahan di tengah jalan. Dokumen lengkap dan rapi.",
+          },
+        ];
 
   return (
-    <section className="py-20 bg-white border-t border-gray-100">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-brand-brown mb-4">
-            {t.title}
-          </h2>
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="flex">
+    <section className="section-pad bg-brand-cream">
+      <div className="container-page">
+        <div className="mb-10 text-center">
+          <h2 className="mb-4 text-3xl font-bold md:text-4xl">{lang === "en" ? "What They Say" : "Apa Kata Mereka?"}</h2>
+          <div className="mb-2 flex items-center justify-center gap-2">
+            <div className="flex" aria-hidden="true">
               {[1, 2, 3, 4, 5].map((star) => (
-                <Star key={star} className="h-6 w-6 text-brand-gold fill-brand-gold" />
+                <Star key={star} className="h-5 w-5 fill-brand-gold text-brand-gold" />
               ))}
             </div>
-            <span className="text-xl font-bold text-gray-900">4.9/5.0</span>
+            <span className="text-xl font-bold">4.9/5.0</span>
           </div>
-          <p className="text-sm text-gray-500">
-            {t.subtitle}
+          <p className="text-sm text-brand-muted">
+            {lang === "en" ? "Based on Google Reviews" : "Berdasarkan ulasan pelanggan di Google Reviews"}
           </p>
         </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {reviews.map((review, index) => (
-            <div key={index} className="bg-gray-50 p-6 rounded-xl border border-gray-100 shadow-sm">
-              <div className="flex items-center gap-1 mb-4">
-                {[...Array(review.rating)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 text-brand-gold fill-brand-gold" />
+        <div className="grid gap-6 md:grid-cols-3">
+          {reviews.map((review) => (
+            <article key={review.name} className="card-3d p-6">
+              <div className="mb-4 flex" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} className="h-4 w-4 fill-brand-gold text-brand-gold" />
                 ))}
               </div>
-              <p className="text-gray-600 italic mb-6">"{review.content}"</p>
+              <p className="mb-6 italic text-brand-muted">"{review.content}"</p>
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 bg-brand-brown/10 rounded-full flex items-center justify-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-brown/10">
                   <User className="h-5 w-5 text-brand-brown" />
                 </div>
                 <div>
-                  <p className="font-semibold text-brand-brown text-sm">{review.name}</p>
-                  <p className="text-xs text-gray-500">{review.role}</p>
+                  <p className="text-sm font-semibold text-brand-brown">{review.name}</p>
+                  <p className="text-xs text-brand-muted">{review.role}</p>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-        
-        <div className="mt-12 flex justify-center">
-             <div className="bg-white border border-gray-200 rounded-lg p-4 flex items-center gap-4 shadow-sm">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" className="h-8 w-8" referrerPolicy="no-referrer" />
-                <div>
-                    <p className="font-bold text-gray-900">Google Reviews</p>
-                    <div className="flex items-center gap-1">
-                        <span className="text-sm font-medium">4.9</span>
-                        <div className="flex">
-                            {[1, 2, 3, 4, 5].map((star) => (
-                                <Star key={star} className="h-3 w-3 text-brand-gold fill-brand-gold" />
-                            ))}
-                        </div>
-                    </div>
-                </div>
-             </div>
+        <div className="mt-10 flex justify-center">
+          <div className="card-3d flex items-center gap-4 px-5 py-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg font-bold text-[#4285F4]">
+              G
+            </span>
+            <div>
+              <p className="font-bold">Google Reviews</p>
+              <p className="text-sm text-brand-muted">4.9</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

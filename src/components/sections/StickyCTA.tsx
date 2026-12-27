@@ -1,15 +1,16 @@
-import { MessageCircle } from "lucide-react";
-import { Button } from "../ui/Button";
+import { site, whatsappUrl } from "@/config/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppButton";
 
 export function StickyCTA() {
   return (
-    <div className="fixed bottom-20 right-4 z-40 md:bottom-8 md:right-8">
-      <Button
-        className="rounded-full h-14 w-14 shadow-lg bg-[#25D366] hover:bg-[#128C7E] text-white p-0 flex items-center justify-center animate-bounce"
-        onClick={() => window.open("https://wa.me/62816570755", "_blank")}
-      >
-        <MessageCircle className="h-8 w-8" />
-      </Button>
-    </div>
+    <a
+      href={whatsappUrl()}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-gold text-brand-brown shadow-[0_10px_24px_rgba(168,132,28,0.35)] md:bottom-8 md:right-8"
+      aria-label={`WhatsApp ${site.phoneDisplay}`}
+    >
+      <WhatsAppIcon className="h-7 w-7" />
+    </a>
   );
 }

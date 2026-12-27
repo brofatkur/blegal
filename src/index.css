@@ -1,22 +1,204 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/inter-700-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/fraunces-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/fraunces-700-latin.woff2") format("woff2");
+}
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 
-  --color-brand-brown: #3E2723;
-  --color-brand-brown-light: #5D4037;
-  --color-brand-gold: #D4AF37;
-  --color-brand-gold-light: #F4C430;
-  --color-brand-cream: #FFF8E1;
+  --color-brand-brown: #3e2723;
+  --color-brand-brown-deep: #241612;
+  --color-brand-brown-light: #5d4037;
+  --color-brand-gold: #d4af37;
+  --color-brand-gold-deep: #b8893a;
+  --color-brand-gold-light: #f0d78c;
+  --color-brand-cream: #fbf6ea;
+  --color-brand-cream-dark: #f3ead4;
+  --color-brand-ink: #2a1c16;
+  --color-brand-muted: #5c4a40;
 }
 
 @layer base {
-  body {
-    @apply font-sans text-gray-900 bg-gray-50;
+  html {
+    scroll-behavior: smooth;
   }
-  h1, h2, h3, h4, h5, h6 {
+
+  body {
+    @apply font-sans text-brand-ink bg-brand-cream antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-serif text-brand-brown;
+  }
+
+  :focus-visible {
+    outline: 3px solid #d4af37;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .card-3d {
+    background: linear-gradient(180deg, #fffdf8 0%, #f7efdc 100%);
+    border: 1px solid rgba(184, 137, 58, 0.28);
+    border-radius: 1.35rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 10px 24px rgba(62, 39, 35, 0.1),
+      0 2px 0 rgba(184, 137, 58, 0.16);
+  }
+
+  .card-3d-dark {
+    background: linear-gradient(180deg, #4a312b 0%, #2f1d18 100%);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 1.35rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 16px 32px rgba(20, 10, 8, 0.28);
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0.7rem 1.15rem;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #2a1c16;
+    background: linear-gradient(180deg, #f0d78c 0%, #d4af37 48%, #c49a2a 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 8px 18px rgba(168, 132, 28, 0.28),
+      0 2px 0 #9a7420;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold:active {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 3px 8px rgba(168, 132, 28, 0.24);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.7rem 1.15rem;
+    border-radius: 999px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: white;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .section-pad {
+    @apply py-16 md:py-20;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .logo-on-dark {
+    filter:
+      drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.95))
+      drop-shadow(0 0 1.4px rgba(255, 255, 255, 0.8))
+      drop-shadow(0 0 3px rgba(255, 255, 255, 0.45))
+      drop-shadow(0 0 8px rgba(255, 255, 255, 0.22));
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.focus\:not-sr-only:focus {
+  position: absolute;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-gold,
+  .btn-gold:hover,
+  .btn-gold:active {
+    transition: none;
+    transform: none;
   }
 }
