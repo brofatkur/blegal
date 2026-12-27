@@ -2,6 +2,7 @@ import { Globe, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { SHOW_ARTICLES } from "@/config/features";
 import { site } from "@/config/site";
 
 export function Header() {
@@ -19,13 +20,13 @@ export function Header() {
         { name: "Check KBLI", href: "/cek-kbli" },
         { name: "Check Company Name", href: "/cek-nama-pt" },
         { name: "PMA (Foreign Co.)", href: "/pma" },
-        { name: "Articles", href: "/artikel/", external: true },
+        ...(SHOW_ARTICLES ? [{ name: "Articles", href: "/artikel/", external: true }] : []),
       ]
     : [
         { name: "Layanan", href: "/#services" },
         { name: "Harga", href: "/#pricing" },
         { name: "FAQ", href: "/#faq" },
-        { name: "Artikel", href: "/artikel/", external: true },
+        ...(SHOW_ARTICLES ? [{ name: "Artikel", href: "/artikel/", external: true }] : []),
         { name: "Cek RDTR", href: "/cek-kbli-terbaru" },
         { name: "Cek KBLI", href: "/cek-kbli" },
         { name: "Cek Nama PT", href: "/cek-nama-pt" },

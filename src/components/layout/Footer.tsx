@@ -1,5 +1,6 @@
 import { Globe, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SHOW_ARTICLES } from "@/config/features";
 import { site, whatsappUrl } from "@/config/site";
 
 export function Footer({ lang = "id" }: { lang?: "id" | "en" }) {
@@ -80,9 +81,11 @@ export function Footer({ lang = "id" }: { lang?: "id" | "en" }) {
               <Link to="/pma" className="text-brand-gold hover:underline">
                 PT PMA
               </Link>
-              <a href="/artikel/" className="text-brand-gold hover:underline">
-                {isEn ? "Articles" : "Artikel"}
-              </a>
+              {SHOW_ARTICLES && (
+                <a href="/artikel/" className="text-brand-gold hover:underline">
+                  {isEn ? "Articles" : "Artikel"}
+                </a>
+              )}
             </div>
           </div>
 

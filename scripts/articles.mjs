@@ -5,6 +5,11 @@ import { marked } from "marked";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const CONTENT_DIR = path.join(ROOT, "content/artikel");
+
+export function showArticles() {
+  const source = fs.readFileSync(path.join(ROOT, "src/config/features.ts"), "utf8");
+  return /export const SHOW_ARTICLES = true/.test(source);
+}
 const SITE_URL = "https://www.blegal.co.id";
 const PAGE_SIZE = 6;
 const PHONE = "0816-570-755";
@@ -87,11 +92,16 @@ function waLink(message) {
 
 function layout({ title, description, canonical, image, jsonLd, body }) {
   const ogImage = image?.startsWith("http") ? image : `${SITE_URL}${image || "/images/og-cover.jpg"}`;
+  const publicArticles = showArticles();
+  const robots = publicArticles ? "" : `<meta name="robots" content="noindex, nofollow" />`;
+  const articleNav = publicArticles ? `<a href="/artikel/">Artikel</a>` : "";
+  const articleFooter = publicArticles ? ` · <a href="/artikel/">Artikel</a>` : "";
   return `<!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    ${robots}
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
     <link rel="canonical" href="${escapeHtml(canonical)}" />
@@ -119,7 +129,7 @@ function layout({ title, description, canonical, image, jsonLd, body }) {
         <nav class="nav" aria-label="Utama">
           <a href="/#services">Layanan</a>
           <a href="/#pricing">Harga</a>
-          <a href="/artikel/">Artikel</a>
+          ${articleNav}
           <a href="/#faq">FAQ</a>
           <a href="/pma">PMA</a>
         </nav>
@@ -133,7 +143,7 @@ function layout({ title, description, canonical, image, jsonLd, body }) {
       <div class="wrap footer-row">
         <img src="/images/logo-on-dark.png" alt="B-Legal" width="160" height="51" />
         <p>PT BOFFICE GLOBAL VENTURA · Jl. Dewi Sartika No. 2, Tuban, Kuta, Badung, Bali 80361</p>
-        <p><a href="/">Beranda</a> · <a href="/artikel/">Artikel</a> · <a href="${SITE_URL}">blegal.co.id</a></p>
+        <p><a href="/">Beranda</a>${articleFooter} · <a href="${SITE_URL}">blegal.co.id</a></p>
       </div>
     </footer>
     <a class="fab" href="${waLink("Halo B-Legal, saya ingin konsultasi legalitas bisnis.")}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${PHONE}">WA</a>
@@ -282,10 +292,11 @@ export function renderArticle(article, articles) {
 }
 
 export function renderSitemap(articles) {
-  const staticPaths = ["/", "/en", "/pma", "/cek-nama-pt", "/cek-kbli", "/cek-kbli-terbaru", "/artikel"];
+  const staticPaths = ["/", "/en", "/pma", "/cek-nama-pt", "/cek-kbli", "/cek-kbli-terbaru"];
+  if (showArticles()) staticPaths.push("/artikel");
   const urls = [
     ...staticPaths.map((pathname) => `${SITE_URL}${pathname === "/" ? "/" : pathname}`),
-    ...articles.map((article) => `${SITE_URL}/artikel/${article.slug}`),
+    ...(showArticles() ? articles.map((article) => `${SITE_URL}/artikel/${article.slug}`) : []),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -337,6 +348,17 @@ export function buildArticles(outDir = path.join(ROOT, "dist")) {
   }
 
   writeFile(path.join(outDir, "sitemap.xml"), renderSitemap(articles));
+  const robots = [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /admin",
+    "Disallow: /api/",
+    ...(showArticles() ? [] : ["Disallow: /artikel"]),
+    "",
+    "Sitemap: https://www.blegal.co.id/sitemap.xml",
+    "",
+  ].join("\n");
+  writeFile(path.join(outDir, "robots.txt"), robots);
   return articles.length;
 }
 

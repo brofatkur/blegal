@@ -2,6 +2,19 @@
 
 Situs jasa legalitas B-Legal (`blegal.co.id`). Harga layanan diatur di `src/config/prices.ts`.
 
+## Menampilkan atau menyembunyikan Artikel
+
+Fitur Artikel dikontrol oleh satu flag di `src/config/features.ts`:
+
+```ts
+export const SHOW_ARTICLES = false;
+```
+
+- `false` (saat ini): menu Artikel disembunyikan dari header, menu mobile, dan footer. Halaman `/artikel/` tetap ada di repo dan hasil build, tetapi memakai `noindex` dan tidak masuk `sitemap.xml`. CMS di `/admin` dan file Markdown tetap dipertahankan.
+- `true`: menu Artikel muncul lagi, halaman artikel boleh diindeks, dan masuk sitemap.
+
+Setelah mengubah flag, commit lalu biarkan Vercel build ulang.
+
 ## Cara menulis artikel
 
 Artikel dikelola lewat CMS di `/admin`. Tidak perlu database. Setiap artikel disimpan sebagai file Markdown di folder `content/artikel/`, lalu diubah menjadi halaman HTML saat situs di-build.
@@ -27,7 +40,7 @@ Catatan:
 
 - Callback GitHub harus sama persis dengan domain yang dipakai. Jika login dilakukan di `https://blegal.co.id`, tambahkan juga callback `https://blegal.co.id/api/callback`, atau pakai satu domain kanonis.
 - URL preview Vercel berubah-ubah, jadi login OAuth paling andal di domain produksi.
-- CMS menulis ke branch `main`. Setelah artikel disimpan, Vercel akan build ulang dan halaman `/artikel/...` terbit.
+- CMS menulis ke branch `main`. Setelah artikel disimpan, Vercel akan build ulang. Halaman artikel baru tampil ke pengunjung hanya jika `SHOW_ARTICLES` bernilai `true`.
 
 ### Menulis artikel baru
 
